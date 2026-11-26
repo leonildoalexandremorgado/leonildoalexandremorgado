@@ -16,6 +16,7 @@
 <a href="#philosophy" class="hover:text-indigo-400 transition">Philosophy</a>
 <a href="#flagship" class="hover:text-indigo-400 transition">H5P Cohort Engine</a>
 <a href="#research" class="hover:text-indigo-400 transition">Research</a>
+<a href="#clinical-module" class="hover:text-indigo-400 transition">Clinical Module</a>
 <a href="#artifacts" class="hover:text-indigo-400 transition">Artifacts</a>
 <a href="#cv" class="hover:text-indigo-400 transition">CV</a>
 <a href="#contact" class="hover:text-indigo-400 transition">Contact</a>
@@ -146,7 +147,7 @@ Examining the impact of reflective self-monitoring and shadowing routines on L2 
 <div class="bg-slate-800/40 border border-slate-700/80 p-6 rounded-xl">
 <h3 class="font-bold text-indigo-300 mb-2">Algorithmic Cohort Grouping</h3>
 <p class="text-sm text-slate-300 leading-relaxed">
-Developing response-reactive diagnostic tools that evaluate real-time proficiency and algorithmically balance learner cohorts to optimize peer scaffolding (ZPD) during TBLT tasks.
+Developing response-reactive diagnostic tools that evaluate real-time proficiency and algorithmically balance learner cohorts to optimize peer scaffolding during TBLT tasks.
 </p>
 </div>
 </div>
@@ -158,6 +159,67 @@ Developing response-reactive diagnostic tools that evaluate real-time proficienc
 • <em>Unlocking Grammatical Awareness: A Socratic-Inductive Study</em> (Forthcoming, TUJ)<br>
 • 27th Temple University Japan Applied Linguistics Colloquium Presentation
 </p>
+</div>
+</div>
+</section>
+<!-- STANDALONE CLINICAL LEXIS & PHONETIC CALIBRATION MODULE SECTION -->
+<section id="clinical-module" class="max-w-6xl mx-auto px-6 py-20 border-b border-slate-800">
+<div class="max-w-3xl mb-10">
+<div class="flex flex-wrap items-center gap-2 mb-4">
+<span class="inline-block py-1 px-3 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+Medical ESP &amp; Phonetic Calibration
+</span>
+<span class="inline-block py-1 px-3 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+Scheduled Asynchronous • 6 Weekly Checkpoints
+</span>
+</div>
+<h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
+Clinical Lexis &amp; Pronunciation Mini-Syllabus
+</h2>
+<p class="text-slate-300 text-base leading-relaxed">
+A 6-session scheduled asynchronous curriculum engineered for 1st-year medical undergraduates transitioning into clinical English. Learners progress through self-paced weekly modules with fixed submission checkpoints, systematically moving from guided morphological segmentation and visual stress mapping to autonomous decoding and spoken production of unseen clinical cases.
+</p>
+</div>
+
+<!-- TWO CORE PEDAGOGICAL PILLARS -->
+<div class="grid md:grid-cols-2 gap-6 mb-12">
+<div class="bg-slate-800/40 border border-slate-700/80 p-6 rounded-xl hover:border-indigo-500/50 transition">
+<div class="text-indigo-400 text-xs font-bold uppercase tracking-wider mb-2">Pillar 01 • Lexical Architecture</div>
+<h3 class="text-xl font-bold text-white mb-3">Etymological &amp; Structural Decoding</h3>
+<p class="text-slate-300 text-sm leading-relaxed">
+Grounded in university-level classical Latin studies, this strand trains medical undergraduates to systematically parse Greco-Latin prefixes, combining-form anatomical roots, and clinical suffixes. Rather than relying on high-load rote memorization, learners induce generative word-building rules that unlock entire clinical word families across pathology, diagnostics, and pharmacology.
+</p>
+</div>
+<div class="bg-slate-800/40 border border-slate-700/80 p-6 rounded-xl hover:border-indigo-500/50 transition">
+<div class="text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">Pillar 02 • Articulatory Precision</div>
+<h3 class="text-xl font-bold text-white mb-3">Phonetic Clarity for Clinical Settings</h3>
+<p class="text-slate-300 text-sm leading-relaxed">
+Combining reflective speech shadowing with Romance-language (L1 Portuguese) articulatory and syllabic awareness, this strand targets primary and secondary word stress, stress shifts across derived clinical forms (e.g., <em>AN-a-lyze</em> &rarr; <em>a-NAL-y-sis</em>), and unreduced vowel clarity in polysyllabic terms to eliminate ambiguity in high-stakes clinical communication.
+</p>
+</div>
+</div>
+
+<!-- INTERACTIVE 6-SESSION SCHEDULED ASYNCHRONOUS MINI-SYLLABUS -->
+<div class="bg-slate-800/30 border border-slate-700/80 rounded-2xl overflow-hidden shadow-xl">
+<!-- Header & Cadence Status Bar -->
+<div class="bg-slate-800/80 px-6 py-4 border-b border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h3 class="text-base font-bold text-white">Interactive 6-Session Asynchronous Progression</h3>
+<p class="text-xs text-slate-400">Select a weekly checkpoint below to inspect progressive scaffold fading and deliverable specifications.</p>
+</div>
+<div class="flex items-center gap-2 text-xs font-mono text-indigo-300 bg-indigo-500/10 px-3 py-1.5 rounded-lg border border-indigo-500/20 shrink-0">
+<span>Cadence: Self-Paced Weekly Milestones</span>
+</div>
+</div>
+
+<!-- Session Tab Controls -->
+<div class="p-4 bg-slate-900/60 border-b border-slate-800 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" id="clinical-session-tabs" role="tablist" aria-label="6-Session Medical English Mini-Syllabus">
+<!-- Dynamically populated by clinicalModuleController -->
+</div>
+
+<!-- Active Session Detail Display -->
+<div class="p-6 md:p-8" id="clinical-session-panel" role="tabpanel">
+<!-- Dynamically populated by clinicalModuleController -->
 </div>
 </div>
 </section>
@@ -316,6 +378,163 @@ Send Direct Email
 <footer class="border-t border-slate-800 text-center py-8 text-xs text-slate-500">
 Hosted on GitHub Pages • Built with HTML5 & Tailwind CSS
 </footer>
+
+<!-- CLINICAL LEXIS & PHONETIC CALIBRATION MODULE SCRIPT (SCOPED) -->
+<script>
+(() => {
+    const clinicalModuleSessions = [
+        {
+            num: "01",
+            weekLabel: "Week 1 Checkpoint",
+            shortTitle: "Anatomical Roots",
+            title: "Session 01: Greco-Latin Anatomical Combining Forms & Primary Stress",
+            scaffoldingStage: "Stage 1 — High Structural Guidance & Visual Segmentation Cues",
+            scaffoldingBadgeClass: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+            asyncInput: "Learners complete an interactive LMS morphological segmentation module introducing 20 core Greco-Latin anatomical combining forms (e.g., cardi/o, hepat/o, neur/o, gastr/o) paired with color-coded morpheme boundaries and explicit primary stress diacritics (e.g., car-di-OL-o-gy).",
+            outputDeliverable: "Reflective Shadowing Milestone 1: Learners shadow a slow-to-natural tempo audio model of 15 segmented anatomical terms, submit an audio log marking stressed vs. unstressed syllables, and complete a guided morpheme-matching check.",
+            researchAlignment: "Integrates with the Response-Reactive Diagnostic Engine to establish baseline morphological parsing and syllabic stress accuracy, applying Inductive Consciousness-Raising so learners notice regular penultimate/antepenultimate stress rules."
+        },
+        {
+            num: "02",
+            weekLabel: "Week 2 Checkpoint",
+            shortTitle: "Spatial Prefixes",
+            title: "Session 02: Spatial, Directional & Quantitative Prefixes in Diagnostics",
+            scaffoldingStage: "Stage 2 — Guided Contrastive Modeling with Visual Anchors",
+            scaffoldingBadgeClass: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+            asyncInput: "Self-paced inductive matrix comparing binary prefix pairs (hyper-/hypo-, brady-/tachy-, endo-/ecto-, peri-/trans-) embedded in authentic vital-sign and diagnostic intake vignettes, accompanied by articulatory vowel-clarity prompts preventing epenthetic vowel insertion.",
+            outputDeliverable: "Reflective Shadowing Milestone 2: Learners record contrasting diagnostic minimal pairs (e.g., hyper-tension vs. hypo-tension; brady-cardia vs. tachy-cardia) using self-monitored waveform comparison to verify crisp consonant-cluster transitions.",
+            researchAlignment: "Extends Performance-Based Fluency research by pairing self-recorded acoustic reflection with contrastive prefix drills, reinforcing clear phonemic differentiation where vowel reduction could obscure clinical meaning."
+        },
+        {
+            num: "03",
+            weekLabel: "Week 3 Checkpoint",
+            shortTitle: "Suffixes & Shifts",
+            title: "Session 03: Pathological & Procedural Suffixes and Derived Stress Shifts",
+            scaffoldingStage: "Stage 3 — Partial Cue Reduction & Pattern Induction",
+            scaffoldingBadgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+            asyncInput: "Learners analyze unsegmented clinical terms ending in diagnostic and surgical suffixes (-itis, -osis, -ectomy, -scopy, -megaly) and induce how suffixation triggers predictable primary and secondary stress shifts across word families (e.g., PATH-o-gen &rarr; pa-THOL-o-gy &rarr; path-o-LOG-i-cal).",
+            outputDeliverable: "Reflective Shadowing Milestone 3: Timed 3-step word-family shadowing chain where learners articulate base, derived noun, and adjectival clinical forms in connected phrases, paired with a brief written reflection on stress migration.",
+            researchAlignment: "Operationalizes Socratic-inductive rule formulation: learners deduce suffix-driven stress attraction rules independently before verifying accuracy via H5P branching feedback."
+        },
+        {
+            num: "04",
+            weekLabel: "Week 4 Checkpoint",
+            shortTitle: "Systemic Families",
+            title: "Session 04: Cardiopulmonary & Renal Lexical Networks in Clinical Abstracts",
+            scaffoldingStage: "Stage 4 — Fading Visual Prompts & Contextual Synthesis",
+            scaffoldingBadgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+            asyncInput: "With morpheme color-coding removed, learners read an annotated 350-word clinical case abstract on cardiopulmonary and renal comorbidities, extracting 12 compound terms and mapping their Latin/Greek roots to plain-language patient explanations.",
+            outputDeliverable: "Reflective Shadowing Milestone 4: Learners shadow a 60-second clinician handoff summary at natural speech rate, focusing on thought-group pausing around complex polysyllabic terms, and submit a dual-register gloss (technical vs. patient-facing).",
+            researchAlignment: "Bridges lexical decoding with Performance-Based Fluency thought-group segmentation, preparing learners for balanced peer-handoff cohorts generated by the Cohort Grouping Engine."
+        },
+        {
+            num: "05",
+            weekLabel: "Week 5 Checkpoint",
+            shortTitle: "Pharmacology Lexis",
+            title: "Session 05: Pharmacological Stems, Routes & High-Alert Pronunciation",
+            scaffoldingStage: "Stage 5 — Minimal Guidance & Error-Prevention Calibration",
+            scaffoldingBadgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+            asyncInput: "Asynchronous case-audit module examining International Nonproprietary Name (INN) pharmacological stems (-olol, -pril, -statin, -mycin) and look-alike/sound-alike medication pairs where secondary stress and clear vowel articulation prevent clinical dosing errors.",
+            outputDeliverable: "Reflective Shadowing Milestone 5: Learners record a simulated verbal medication verification readout (drug name, stem class, route, and dosage frequency) and complete a self-diagnostic intelligibility checklist.",
+            researchAlignment: "Applies high-precision phonetic mapping and self-monitoring rubrics to eliminate syllable-timing transfer errors in high-stakes clinical verification sequences."
+        },
+        {
+            num: "06",
+            weekLabel: "Week 6 Checkpoint",
+            shortTitle: "Unseen Case Transfer",
+            title: "Session 06: Autonomous Unseen Clinical Case Decoding & Oral Brief",
+            scaffoldingStage: "Stage 6 — Full Scaffold Removal & Autonomous Transfer",
+            scaffoldingBadgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+            asyncInput: "Capstone asynchronous assessment: Learners receive an unglossed, unseen clinical admission note containing novel Greco-Latin compounds and must decode anatomical, pathological, and procedural meanings solely through structural analysis without external dictionaries.",
+            outputDeliverable: "Final Deliverable: A 90-second recorded clinical case presentation synthesizing the unseen patient chart with accurate primary/secondary stress, clear vowel articulation, and natural prosodic pacing, accompanied by a root-analysis breakdown.",
+            researchAlignment: "Validates full transfer from guided consciousness-raising to autonomous procedural automaticity, feeding final competency telemetry back into the H5P diagnostic skill profile."
+        }
+    ];
+
+    function renderClinicalSession(index) {
+        const session = clinicalModuleSessions[index];
+        if (!session) return;
+
+        const tabsContainer = document.getElementById("clinical-session-tabs");
+        const panelContainer = document.getElementById("clinical-session-panel");
+        if (!tabsContainer || !panelContainer) return;
+
+        // Update active tab styling
+        const tabButtons = tabsContainer.querySelectorAll("button");
+        tabButtons.forEach((btn, idx) => {
+            const isSelected = idx === index;
+            btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+            if (isSelected) {
+                btn.className = "text-left p-3 rounded-xl border transition bg-indigo-600/20 border-indigo-500 text-white shadow-sm";
+            } else {
+                btn.className = "text-left p-3 rounded-xl border transition bg-slate-800/50 border-slate-700/80 text-slate-400 hover:bg-slate-800 hover:text-slate-200";
+            }
+        });
+
+        // Render active session content
+        panelContainer.innerHTML = `
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-800">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-wider">Session ${session.num} • ${session.weekLabel}</span>
+                        <span class="text-xs font-medium px-2.5 py-0.5 rounded-full border ${session.scaffoldingBadgeClass}">
+                            ${session.scaffoldingStage}
+                        </span>
+                    </div>
+                    <h4 class="text-xl md:text-2xl font-bold text-white">${session.title}</h4>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5 mb-5">
+                <div class="bg-slate-900/70 border border-slate-800 p-5 rounded-xl">
+                    <div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-2 flex items-center gap-2">
+                        <span>01. Asynchronous Input &amp; Inductive Task</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">${session.asyncInput}</p>
+                </div>
+
+                <div class="bg-slate-900/70 border border-slate-800 p-5 rounded-xl">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2 flex items-center gap-2">
+                        <span>02. Reflective Shadowing &amp; Output Deliverable</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">${session.outputDeliverable}</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-800/40 border border-slate-700/70 p-4 rounded-xl flex items-start gap-3">
+                <span class="text-indigo-400 font-bold text-sm mt-0.5">&#9670;</span>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Research &amp; H5P Diagnostic Alignment</span>
+                    <p class="text-xs text-slate-300 leading-relaxed">${session.researchAlignment}</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function initClinicalModule() {
+        const tabsContainer = document.getElementById("clinical-session-tabs");
+        if (!tabsContainer) return;
+
+        tabsContainer.innerHTML = "";
+        clinicalModuleSessions.forEach((session, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.setAttribute("role", "tab");
+            btn.innerHTML = `
+                <div class="text-[11px] font-mono text-indigo-400 font-semibold">SESSION ${session.num}</div>
+                <div class="text-xs font-bold truncate mt-0.5">${session.shortTitle}</div>
+            `;
+            btn.addEventListener("click", () => renderClinicalSession(idx));
+            tabsContainer.appendChild(btn);
+        });
+
+        renderClinicalSession(0);
+    }
+
+    document.addEventListener("DOMContentLoaded", initClinicalModule);
+})();
+</script>
+
 <!-- 32 COURSES DATA & MODAL CONTROLLER SCRIPT -->
 <script>
 const coursesData = [
@@ -718,7 +937,8 @@ const coursesData = [
             task: "Cambridge Collaborative Speaking Task: Pairs negotiate a complex decision (e.g., municipal funding allocation) using visual stimulus prompts.",
             post: "Focus on form: Inversion (e.g., 'Not only did the report highlight...'), subjunctive, and advanced phrasal verbs."
         },
-        assessment: "Cambridge English Scale rubric assessment (Use of English accuracy, Discourse Management)."
+        assessment: "Cambridge English Scale rubric assessment (Use of English accuracy, Discourse Management).",
+        edtech: "Digital corpus concordance drills and timed Use of English diagnostic modules."
     },
     {
         id: 20,
@@ -997,7 +1217,6 @@ const coursesData = [
         edtech: "Process-writing drafting templates, digital peer-review logs, and feedback integration platforms."
     }
 ];
-
 // RENDER COURSE CARDS GRID
 function renderCourseGrid(filteredData) {
     const grid = document.getElementById("course-grid");
