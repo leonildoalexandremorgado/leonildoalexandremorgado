@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinical Lexis Pathway</title>
+<script src="https://cdn.tailwindcss.com"></script><script src="lexis-config.js"></script></head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen"><div class="max-w-4xl mx-auto px-5 py-8" id="app"></div>
+<script>
+const L=window.LEXIS,P=new URLSearchParams(location.search);let B=P.get('block')||'1A',A=JSON.parse(sessionStorage.lx||'null'),S;
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=o=>fetch(L.scriptUrl+'?'+new URLSearchParams({...A,...o})).then(r=>r.json());
+const post=o=>fetch(L.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...A,...o})}).then(r=>r.json());
+const card=h=>`<div class="bg-slate-800/50 border border-slate-700 rounded-xl p-6">${h}</div>`,app=h=>$('app').innerHTML=h;
+const btn='px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium disabled:opacity-40',inp='w-full mb-3 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm';
+const reload=async()=>S=await get({action:'state'});
+
+function login(err){app(card(`<h1 class="text-xl font-bold mb-4">Clinical Lexis Pathway</h1>${err?`<p class="text-rose-400 text-sm mb-3">${E(err)}</p>`:''}<input id=em type=email placeholder="Roster email" class="${inp}"><input id=cc placeholder="Course code" class="${inp}"><button id=go class="${btn}">Sign in</button>`));
+  $('go').onclick=()=>{A={email:$('em').value.trim(),code:$('cc').value.trim()};sessionStorage.lx=JSON.stringify(A);load()}}
+async function load(){app(card('Loading...'));try{await reload()}catch(e){return login('Could not reach the server.')}
+  if(!S.ok){sessionStorage.removeItem('lx');return login(S.error)}
+  const t=S.blocks[B]||{};show(P.get('step')||(!t.lecture?'lecture':!t.attempts?'quiz':!t.rec?'record':'done'))}
+function shell(step,inner){const t=S.blocks[B],c=L.blocks[B],ok={lecture:t.open,quiz:t.open&&t.lecture,record:t.open&&t.attempts>0};
+  const tabs=[['lecture','1 Lecture'],['quiz','2 Quiz'],['record','3 Read & record']].map(([k,l])=>`<button ${ok[k]?'':'disabled'} onclick="show('${k}')" class="px-3 py-1.5 rounded-lg text-sm border ${k==step?'bg-indigo-600 border-indigo-500':'border-slate-700 text-slate-400'} disabled:opacity-40">${l}</button>`).join('');
+  const bl=Object.keys(S.blocks).map(b=>`<a href="?block=${b}" class="px-1.5 rounded ${b==B?'bg-slate-700':'text-slate-500'} ${S.blocks[b].open?'':'pointer-events-none opacity-40'}">${b}</a>`).join(' ');
+  app(`<div class="flex flex-wrap justify-between items-center gap-3 mb-5"><div><div class="text-xs text-indigo-400 font-mono">${E(S.name)} &bull; ${bl}</div><h1 class="text-xl font-bold">${E(c.title)}</h1></div><a href="index.html#clinical-module" class="text-xs text-slate-400">&larr; Course page</a></div><div class="flex gap-2 mb-5">${tabs}</div>${inner}`)}
+function show(step){const t=S.blocks[B];
+  if(!t||!t.open)return shell('lecture',card('<p>This block is locked. It opens after you finish the previous block, or when your instructor releases the module.</p>'));
+  ({lecture,quiz,rec,record:rec,done})[step]()}
+function lecture(){const c=L.blocks[B],t=S.blocks[B];
+  shell('lecture',card(`${c.lectureFileId?`<iframe src="https://drive.google.com/file/d/${c.lectureFileId}/preview" class="w-full aspect-video rounded-lg" allow="autoplay" allowfullscreen></iframe>`:'<p class="text-slate-400">Lecture video coming soon.</p>'}<button id=ld class="${btn} mt-4" ${c.lectureFileId?'':'disabled'}>${t.lecture?'Continue to quiz &rarr;':'I have watched the lecture'}</button>`));
+  $('ld').onclick=async()=>{if(!t.lecture)await post({action:'lecture_done',block:B});await reload();show('quiz')}}
+async function quiz(){const t=S.blocks[B],r=await get({action:'quiz',block:B});
+  if(!r.ok)return shell('quiz',card(`<p>${E(r.error)}</p>${t.attempts?`<p class="mt-2 text-sm">Best score: ${t.best}/${t.total}</p><button class="${btn} mt-3" onclick="show('record')">Continue to recording</button>`:''}`));
+  const qs=r.questions.map((x,n)=>`<div class="mb-5"><p class="font-medium mb-2">${n+1}. ${E(x.q)}</p>${x.o.map((o,i)=>[o,i]).sort(()=>Math.random()-.5).map(([o,i])=>`<label class="block text-sm py-1"><input type=radio name=q${n} value=${i} class="mr-2">${E(o)}</label>`).join('')}</div>`).join('');
+  shell('quiz',card(`<p class="text-xs text-slate-400 mb-4">Attempt ${t.attempts+1} of ${r.max}. Your score and feedback appear when you submit.</p>${qs}<button id=sb class="${btn}">Submit quiz</button>`));
+  $('sb').onclick=async()=>{const picks=r.questions.map((_,n)=>{const c=document.querySelector(`input[name=q${n}]:checked`);return c?+c.value:-1});
+    if(picks.includes(-1)&&!confirm('Some questions are unanswered. Submit anyway?'))return;$('sb').disabled=true;
+    const s=await post({action:'submit_quiz',block:B,picks});if(!s.ok){alert(s.error);return}await reload();
+    shell('quiz',card(`<h2 class="text-2xl font-bold">${s.score} / ${s.total}</h2><p class="text-sm text-slate-400 mb-4">Saved to your record. Attempts left: ${s.attemptsLeft}.</p>${s.items.map((x,n)=>`<div class="mb-3 p-3 rounded-lg border ${x.ok?'border-emerald-600/40':'border-rose-600/40'}"><p class="text-sm font-medium">${n+1}. ${x.ok?'Correct':'Not quite'}</p>${x.ok?'':`<p class="text-sm text-slate-300">Answer: ${E(x.correct)}</p><p class="text-xs text-slate-400 mt-1">${E(x.why)} (Review slide ${x.slide}.)</p>`}</div>`).join('')}${s.advice.length?`<div class="mt-4 p-4 rounded-lg bg-indigo-500/10 border border-indigo-500/30"><p class="text-xs font-bold uppercase text-indigo-300 mb-1">Suggestions</p>${s.advice.map(a=>`<p class="text-sm">&bull; ${E(a)}</p>`).join('')}</div>`:''}<button class="${btn} mt-5" onclick="show('record')">Continue to recording &rarr;</button>`))}}
+function rec(){const c=L.blocks[B],t=S.blocks[B];
+  if(!t.attempts)return shell('record',card('Complete the quiz first.'));
+  if(!c.items.length)return shell('record',card('Recording prompts for this block are not ready yet.'));
+  const n=c.items.length,box=x=>shell('record',card(x)),st=p=>p.split('-').map(x=>x==x.toUpperCase()&&/[A-Z]/.test(x)?`<b class="text-amber-300">${x}</b>`:x).join('-');
+  let ms,mr,ch=[],blob,tm,tick,wl,t0,ty,i=0,marks=[];
+  const mark=()=>marks.push([i,+((Date.now()-t0)/1e3).toFixed(1)]),msg=x=>{const e=$('msg');if(e)e.textContent=x};
+  box(`<h2 class="text-xl font-bold mb-3">Before you record</h2><p class="text-sm text-slate-300 mb-2">You will read ${n} terms and example sentences aloud, one at a time. Your camera and microphone will record you; your own video is hidden while you read.</p><p class="text-sm text-slate-300 mb-4">Only your instructor can view the recording, which is stored in a private folder for assessment of your pronunciation and fluency.</p><label class="flex gap-2 text-sm mb-4"><input type=checkbox id=cons>I consent to being recorded and to my instructor storing this recording.</label><button id=go class="${btn}" disabled>Continue</button>`);
+  $('cons').onchange=e=>$('go').disabled=!e.target.checked;$('go').onclick=check;
+  async function check(){
+    try{ms=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:540}},audio:true})}catch(e){return alert('Camera or microphone blocked. Allow access in your browser settings, then try again.')}
+    box(`<video id=v playsinline muted class="w-full max-w-md mx-auto rounded-lg bg-black aspect-video" style="transform:scaleX(-1)"></video><p class="text-sm text-slate-400 my-3 text-center">Check your framing and find a quiet spot. Your camera view will disappear once you start.</p><div class="text-center"><button id=st class="${btn}">Start recording</button></div>`);
+    $('v').srcObject=ms;$('v').play();$('st').onclick=async()=>{for(let k=3;k>0;k--){box(`<p class="text-center text-6xl font-bold py-20">${k}</p>`);await new Promise(r=>setTimeout(r,1000))}start()}}
+  function start(){ch=[];ty=['video/webm;codecs=vp9,opus','video/webm','video/mp4'].find(x=>MediaRecorder.isTypeSupported(x));
+    mr=new MediaRecorder(ms,{mimeType:ty,videoBitsPerSecond:1e6,audioBitsPerSecond:96e3});mr.ondataavailable=e=>e.data.size&&ch.push(e.data);mr.onstop=review;
+    t0=Date.now();i=0;marks=[];mr.start(1000);try{navigator.wakeLock.request('screen').then(w=>wl=w)}catch(e){}
+    tm=setTimeout(()=>mr.state=='recording'&&mr.stop(),(L.maxMinutes||10)*6e4);mark();read()}
+  function read(){const it=c.items[i];
+    box(`<div class="flex justify-between items-center mb-6"><span class="flex items-center gap-2 text-xs text-rose-400"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>Recording <span id=el></span></span><span class="text-xs text-slate-400">Term ${i+1} of ${n}</span></div><div class="text-center py-6"><p class="text-5xl font-bold mb-2">${it.w}</p><p class="text-xl text-slate-400 mb-8">[${st(it.p)}]</p><p class="text-2xl leading-relaxed">${E(it.s)}</p></div><div class="flex justify-between mt-6"><button id=bk class="${btn}" ${i?'':'disabled'}>&larr; Back</button><button id=nx class="${btn} px-8 py-3 text-base">${i==n-1?'Finish':'Next &rarr;'}</button></div>`);
+    clearInterval(tick);tick=setInterval(()=>{const e=$('el');if(e){const s=Math.floor((Date.now()-t0)/1e3);e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}},500);
+    $('bk').onclick=()=>{i--;mark();read()};$('nx').onclick=()=>{if(i==n-1)return mr.stop();i++;mark();read()}}
+  function review(){clearTimeout(tm);clearInterval(tick);try{wl&&wl.release()}catch(e){}ms.getTracks().forEach(x=>x.stop());blob=new Blob(ch,{type:ty.split(';')[0]});
+    box(`<video id=v controls playsinline class="w-full max-w-md mx-auto rounded-lg bg-black aspect-video"></video><p id=msg class="text-sm text-slate-400 my-3 text-center">Listen back, then submit or re-record.</p><progress id=pg value=0 max=100 class="w-full hidden mb-3"></progress><div class="flex gap-2 justify-center"><button id=rr class="${btn}">Re-record</button><button id=sb2 class="${btn}">Submit recording</button></div>`);
+    $('v').src=URL.createObjectURL(blob);$('rr').onclick=check;$('sb2').onclick=submit}
+  async function submit(){$('sb2').disabled=true;$('rr').disabled=true;msg('Preparing upload...');
+    const r=await post({action:'init_upload',block:B,mime:blob.type,size:blob.size,origin:location.origin});if(!r.ok){msg(r.error);$('sb2').disabled=false;return $('rr').disabled=false}
+    const x=new XMLHttpRequest();x.open('PUT',r.uploadUrl);x.setRequestHeader('Content-Type',blob.type);$('pg').classList.remove('hidden');msg('Uploading... keep this tab open.');
+    x.upload.onprogress=e=>$('pg').value=e.loaded/e.total*100;
+    x.onload=async()=>{if(x.status>299){msg('Upload failed ('+x.status+'). Please retry.');$('sb2').disabled=false;return $('rr').disabled=false}
+      const f=await post({action:'finish_upload',block:B,fileId:JSON.parse(x.responseText).id,name:r.name,marks});if(!f.ok)return msg(f.error);await reload();done()};
+    x.onerror=()=>{msg('Network error. Please retry.');$('sb2').disabled=false;$('rr').disabled=false};x.send(blob)}}
+function done(){const nx=L.blocks[B].next,n=nx&&S.blocks[nx];
+  shell('done',card(`<h2 class="text-xl font-bold mb-2">Block ${B} complete &#10003;</h2><p class="text-sm text-slate-300 mb-4">Your quiz score and recording have been submitted.</p>${n&&n.open?`<a class="${btn} inline-block" href="?block=${nx}">Continue to Block ${nx} &rarr;</a>`:nx?`<p class="text-sm text-slate-400">Block ${nx} opens on its scheduled date or when your instructor releases it.</p>`:'<p class="text-sm text-slate-400">That was the last block.</p>'}`))}
+A?load():login();
+</script></body></html>
