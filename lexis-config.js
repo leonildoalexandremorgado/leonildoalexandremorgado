@@ -3,7 +3,7 @@ window.LEXIS = {
   scriptUrl: "https://script.google.com/macros/s/AKfycbwxNj_7WL3EzR-PFQGwDozyQvtl6RE-vqAk2srNz9I-INa021hB0MhVnhdGcaBbOVO1/exec",
   maxMinutes: 10,
   blocks: {
-    "1A": { module: 1, title: "Module 1A: High-Transparency Clinical Affixes", lectureFileId: "", next: "1B", items: [
+    "1A": { module: 1, title: "Module 1A: High-Transparency Clinical Affixes", lectureFileId: "1nQlueDeT0w0Dzawy16mPih_HCs48Anip", next: "1B", items: [
       {w:"hypertonic",p:"hy-per-TON-ik",s:"The clinician administered a hypertonic saline solution."},
       {w:"hypotonic",p:"hy-po-TON-ik",s:"A hypotonic solution causes water to move into the cells."},
       {w:"superficial",p:"soo-per-FISH-al",s:"The cut on the skin was superficial."},
