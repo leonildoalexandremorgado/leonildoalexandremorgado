@@ -1,6 +1,6 @@
 // Shared by index.html and lexis.html. Fill in scriptUrl and each block's lectureFileId (Drive file ID; share the file "Anyone with the link: Viewer").
 window.LEXIS = {
-  scriptUrl: "https://script.google.com/macros/s/AKfycbxlJjcxRDsN7GpjCfa4InC3CVpoSlZitEhDyJsU5fEfJ8acfbyOOa_2CDhFrapjb1jk/exec",
+  scriptUrl: "https://script.google.com/macros/s/AKfycbwxNj_7WL3EzR-PFQGwDozyQvtl6RE-vqAk2srNz9I-INa021hB0MhVnhdGcaBbOVO1/exec",
   maxMinutes: 10,
   blocks: {
     "1A": { module: 1, title: "Module 1A: High-Transparency Clinical Affixes", lectureFileId: "", next: "1B", items: [
